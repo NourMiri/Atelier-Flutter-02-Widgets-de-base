@@ -8,23 +8,23 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-   Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
         body: Center(
           child: Column(
             children: [
-              
+              // ---------------- ÉTAPE 2 ----------------
               Text('Hello World!'),
               Text('Deuxième texte'),
               SizedBox(height: 16),
 
-              
+              // ---------------- ÉTAPE 3A : Container ----------------
               Container(
                 margin: EdgeInsets.all(20),
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.redAccent,                 
+                  color: Colors.redAccent,                  
                   borderRadius: BorderRadius.circular(24), 
                 ),
                 child: Text(
@@ -33,11 +33,11 @@ class MyApp extends StatelessWidget {
                 ),
               ),
 
-              
+              // ---------------- ÉTAPE 3B ----------------
               SizedBox(height: 16),
               Text('Texte ajouté après le Container'),
 
-              
+              // ---------------- ÉTAPE 4 : STACK ----------------
               SizedBox(height: 20),
               Stack(
                 alignment: Alignment.center,
@@ -51,21 +51,35 @@ class MyApp extends StatelessWidget {
                   Text(
                     "Superposé !",
                     style: TextStyle(
-                        fontSize: 20, fontWeight: FontWeight.bold),
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                 ],
               ),
 
-              
+              // ---------------- ÉTAPE 5 : ROW AVEC 4 ICONES ----------------
               SizedBox(height: 20),
               Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround, 
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: const [
                   Icon(Icons.home, color: Colors.blue, size: 40),
                   Icon(Icons.star, color: Colors.amber, size: 40),
                   Icon(Icons.settings, color: Colors.grey, size: 40),
-                  Icon(Icons.favorite, color: Colors.red, size: 40), // 4ᵉ icône
+                  Icon(Icons.favorite, color: Colors.red, size: 40),
+                ],
+              ),
+
+              // ---------------- ÉTAPE 6 : DEUXIÈME COLUMN ----------------
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text('Titre principal', style: TextStyle(fontSize: 22)),
+                  SizedBox(height: 20),
+                  Text('Sous-titre ou description'),
+                  Icon(Icons.thumb_up, color: Colors.green, size: 40),
                 ],
               ),
             ],
