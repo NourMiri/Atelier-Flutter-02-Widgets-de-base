@@ -8,7 +8,7 @@ class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
-   Widget build(BuildContext context) {
+  Widget build(BuildContext context) {
     return MaterialApp(
       home: Scaffold(
         body: Center(
@@ -18,13 +18,12 @@ class MyApp extends StatelessWidget {
               Text('Deuxième texte'),
               SizedBox(height: 16),
 
-              // ---- ÉTAPE 3 : Container stylisé ----
               Container(
                 margin: EdgeInsets.all(20),
                 padding: EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: Colors.blueAccent,
-                  borderRadius: BorderRadius.circular(12),
+                  color: Colors.redAccent,
+                  borderRadius: BorderRadius.circular(24),
                 ),
                 child: Text(
                   'Boîte stylisée avec Container',
@@ -33,6 +32,29 @@ class MyApp extends StatelessWidget {
                     fontSize: 18,
                   ),
                 ),
+              ),
+
+              SizedBox(height: 16),
+              Text('Texte ajouté après le Container'),
+
+              
+              SizedBox(height: 20),
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  Image.network(
+                    "https://wallpaperaccess.com/full/3278952.jpg",
+                    width: 300,
+                  ),
+                  Text(
+                    "Texte sur l'image",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
